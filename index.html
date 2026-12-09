@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IUT · UNICON.UZ</title>
+<link rel="stylesheet" href="./tehat.css">
+<style>
+:root{--ink:#252a49;--blue:#444889;--green:#16836e;--line:#dedfe6;--bg:#f5f6fa;font:clamp(13px,.91vw,18px) Inter,Arial,sans-serif;color:var(--ink)}*{box-sizing:border-box}body{margin:0;background:var(--bg)}.app{min-height:100vh;display:grid;grid-template-columns:20% 1fr;gap:1.3%;padding:2% 1.6%}aside{background:#f2f2f7;border:1px solid #e4e4ec;display:flex;flex-direction:column;padding:2.3rem 1.6rem}.brand{font-weight:850;font-size:1.42rem;color:#303574;letter-spacing:-.06em}.brand span{color:#d2496d}.caption{font-size:.82rem;font-weight:bold;margin:.8rem 0}button,summary,input{font:inherit;color:inherit}button,summary{cursor:pointer}nav button{display:block;text-align:left;background:transparent;border:0;border-left:3px solid transparent;padding:1rem;width:90%;margin:.45rem 0;border-radius:.35rem}nav button[aria-pressed=true]{background:white;border-color:var(--blue);font-weight:700}.account{margin-top:auto;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem}.account b{display:block;margin-bottom:.45rem}main{min-width:0;padding:6.8vh 0 4vh}header,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}header{justify-content:space-between;margin-bottom:1.2rem}h1{font-size:1.45rem;color:#303574;margin:0}button,summary{background:white;border:1px solid var(--line);border-radius:.45rem;padding:.52rem .85rem}.tools button[aria-pressed=true],#apply{background:var(--blue);color:white}.tools details{position:relative}.dates{z-index:3;position:absolute;right:0;top:110%;background:white;padding:1rem;border:1px solid var(--line);border-radius:.5rem;box-shadow:0 6px 18px #252a4918}.dates label{display:block;margin:.5rem 0}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1%}article,section,.mini{background:#fff;border:1px solid var(--line);border-radius:.85rem}.cards article{padding:1.05rem;aspect-ratio:.94;display:flex;flex-direction:column;min-width:0}h2,h3{font-size:1rem;margin:0;font-weight:700}.ring{width:71%;aspect-ratio:1;margin:auto;border:clamp(8px,.86vw,18px) solid var(--green);border-radius:50%;display:grid;align-content:center;text-align:center;color:var(--green)}.ring b{font-size:clamp(17px,1.72vw,35px)}.ring small{color:#666}.cards article:first-child .ring{color:var(--blue);border-color:var(--blue)}.plot{display:flex;align-items:flex-end;justify-content:center;position:relative;margin:1.5rem 0 .4rem 1.6rem;flex:1;background:repeating-linear-gradient(to top,#e7e7eb 0 1px,transparent 1px 33.1%)}.ticks{position:absolute;left:-1.65rem;inset-block:0;display:flex;flex-direction:column;justify-content:space-between;font-size:.78rem;color:#767a87}.bar{width:41%;background:var(--color);position:relative;border-radius:4px 4px 0 0}.bar b{position:absolute;bottom:100%;width:150%;left:-25%;text-align:center;color:var(--color);padding-bottom:3px}.axis{text-align:center;color:#717583;font-size:.82rem}.summary{margin:1.3rem 0 .95rem;width:66%;overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;font-size:.9rem}td,th{padding:.85rem .5rem;border-bottom:1px solid #eee}th{background:#eaebf6;font-size:.85rem}tr:last-child td{border:0}.lower{display:grid;grid-template-columns:47% 1fr;gap:2%;align-items:start}.comparison{padding:1.4rem}.compare{display:grid;grid-template-columns:4rem 1fr;align-items:center;margin:1.2rem 0;font-size:.82rem}.track{background:#f0f0f5;position:relative;height:1.6rem;display:flex;align-items:center;justify-content:flex-end;padding-right:.4rem}.fill{position:absolute;left:0;height:100%;background:var(--color);border-radius:3px}.track span{position:relative;background:#fff;padding:0 .3rem}.minis{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.mini{padding:1rem;color:#676a78;font-size:.84rem}.mini b{display:block;color:var(--ink);font-size:1.4rem;margin-top:.5rem}.mini:last-child b{color:#be5775}.checks h3{margin:1rem 0 .5rem}.checks section{overflow:auto}#state{color:#626776;font-size:.8rem}.center{text-align:center}
+@media(max-width:900px){.app{grid-template-columns:155px 1fr}.cards{grid-template-columns:repeat(3,1fr);gap:.7rem}.cards article{aspect-ratio:1.15}.summary{width:100%}main{padding-top:2rem}}@media(max-width:620px){.app{display:block;padding:12px}aside{padding:1rem}.account,.caption{display:none}nav{display:flex}nav button{width:auto;margin:0}.cards{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr;gap:1rem}.tools{gap:.3rem}.summary{overflow:auto}header{align-items:start;gap:1rem}}
+</style>
+<div class="app"><aside><div class="brand">◢ UNICON<span>.UZ</span></div><div class="caption">Dashboard</div><nav><button id="home">Bosh sahifa</button><button data-system="tehat">TEHAT</button><button data-system="iut">IUT</button></nav><div class="account"><b>● &nbsp; Foydalanuvchi</b><span id="state" role="status">Ulanmoqda…</span></div></aside>
+<main><header><h1 id="title">IUT</h1><div class="tools" id="tools"><details id="picker"><summary id="label">Sana oralig‘i</summary><div class="dates"><div class="year-head"><span>Hisobot davri</span><div class="year-nav"><button id="prevYear" aria-label="Oldingi yil">‹</button><strong id="yearText"></strong><button id="nextYear" aria-label="Keyingi yil">›</button></div></div><div class="date-body"><div class="shortcuts"><button id="wholeYear">Butun yil</button><button id="thisMonth">Shu oy</button></div><div class="date-fields"><label>Boshlanish<input type="date" id="start"></label><label>Tugash<input type="date" id="end"></label></div><button id="commitDates">Davrni qo‘llash</button></div></div></details><button id="apply">Qo‘llash</button></div></header>
+<div class="cards" id="cards"></div><section class="summary"><table><thead><tr><th>Tizim</th><th>Jami xatlar</th><th>Xalqaro</th><th>Mahalliy</th><th>Mos keldi</th><th>Rad etildi</th></tr></thead><tbody id="summary"></tbody></table></section>
+<div class="lower"><section class="comparison"><h2>YaT IAM va EDO</h2><div id="comparison"></div></section><div class="checks"><div class="minis"><div class="mini">Jami imzo tekshiruvlari<b id="checked">—</b></div><div class="mini">Bekor qilingan tekshiruvlar<b id="cancelled">—</b></div></div><h3>Imzo tekshirgan foydalanuvchilar</h3><section><table><thead><tr><th>Foydalanuvchi</th><th>Tekshirilgan hujjatlar</th><th>Bekor qilingan</th></tr></thead><tbody id="people"></tbody></table></section></div></div></main></div>
+<style>
+.home-page{background:white}.home-page .app{grid-template-columns:minmax(125px,9%) 1fr;gap:2%;padding:0 3% 0 0}.home-page aside{background:#f0f1f3;padding:1rem;border:0}.home-page .brand{font-size:1.15rem}.home-page main{padding:1rem 0}.home-page header{margin-bottom:2.5rem}.home-page h1:after{content:"Tizimlardagi barcha ma’lumotlar";display:block;margin-top:1rem;font-size:.85rem;color:#757c91;font-weight:400}.home-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:39rem;margin:.9rem 0 2.3rem}.home-cards article{padding:.9rem;min-height:5.7rem;color:#71798e}.home-cards b{display:block;font-size:1.55rem;color:#393d86;margin:.3rem 0}.home-plot{margin:0 5% 2.5rem 3%;height:clamp(145px,21vh,240px);display:flex;align-items:end;padding-left:2%;border-bottom:1px solid #dce0e6}.home-column{width:20%;height:100%;display:flex;align-items:end;justify-content:center}.home-bar{background:var(--blue);width:35%;border-radius:4px 4px 0 0;position:relative;text-align:center}.home-bar b,.home-bar small{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.home-bar b{bottom:100%;padding-bottom:.45rem;color:#393d86}.home-bar small{top:100%;padding-top:.6rem;color:#71798e}@media(max-width:700px){.home-page .app{display:block;padding:12px}.home-column{width:33%}.home-page nav{display:flex}.home-page nav button{width:auto}}
+</style>
+<style>
+#picker{position:relative}#picker>summary{display:flex;align-items:center;gap:.55rem;list-style:none;font-variant-numeric:tabular-nums}#picker>summary::-webkit-details-marker{display:none}#picker>summary:before{content:"";width:1em;height:.95em;border:1.5px solid #545896;border-radius:3px;background:linear-gradient(to bottom,transparent 24%,#545896 25% 37%,transparent 38%)}#picker>summary:after{content:"⌄";color:#575c96}#picker[open]>summary{border-color:#7478af}
+#picker .dates{width:min(340px,90vw);padding:0;border:1px solid #dddfee;border-radius:15px;background:white;overflow:hidden;box-shadow:0 14px 42px #29295026;z-index:8;top:calc(100% + 8px)}
+.year-head{padding:16px 18px;color:white;background:radial-gradient(ellipse at 100% 100%,#6569ab,transparent 65%),#393d77}.year-head>span{font-size:13px;color:#e5e5fa}.year-nav{display:flex;justify-content:space-between;align-items:center;margin-top:7px}.year-nav strong{font-size:28px;font-variant-numeric:tabular-nums}.tools .year-nav button{background:#ffffff18;color:white;border:1px solid #ffffff45;font-size:22px;border-radius:50%;width:32px;height:32px;padding:0}.date-body{padding:16px}.shortcuts{display:flex;gap:8px}.shortcuts button{border-radius:20px;background:#f2f2fa;color:#343971}.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0}.date-fields label{font-size:13px;color:#555b72}.date-fields input{display:block;margin-top:5px;width:100%;min-width:0;font-size:14px;padding:8px 4px}.tools #commitDates{width:100%;padding:10px;color:white;background:#444889;border-color:#444889}.dates button:hover{filter:brightness(.94)}@media(max-width:600px){#picker .dates{position:fixed;top:auto;right:5vw;margin-top:8px}}
+</style>
+<style>
+@media(max-width:700px){
+ .app,.home-page .app,.tehat-page .app{display:block;padding:10px}
+ .app aside{padding:.85rem;display:block}
+ .app nav{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.5rem}
+ .app nav button{width:auto;min-height:44px;margin:0}
+ .app main{width:100%;padding:1rem 0}
+ .app .tools{width:100%;gap:.4rem}
+ .app .tools button,.app .tools summary,.t-tabs button{min-height:44px}
+ .app .home-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+ .app .home-cards article{padding:.65rem}
+ .app .cards article{min-width:0}.app .summary,.app .checks section,.t-table{max-width:100%;overflow-x:auto}
+ .app .t-grid{display:block}.app .t-table table{min-width:360px}
+}
+</style>
+<script>
+const el=id=>document.getElementById(id);
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const format=n=>n==null?'—':new Intl.NumberFormat('ru-RU').format(n);
+let data={},system='home',period=1,from=today(),to=from;
+const channels=['YaT IAM','EDO'],colors=['var(--blue)','var(--green)'];
+function chooseYear(year){
+ if(year<1||year>9999)return;
+ const y=String(year).padStart(4,'0');
+ el('start').value=y+'-01-01';el('end').value=y===today().slice(0,4)?today():y+'-12-31';el('yearText').textContent=y;
+}
+el('picker').addEventListener('toggle',()=>{if(el('picker').open){el('start').value=from;el('end').value=to;el('yearText').textContent=from.slice(0,4)}});
+el('prevYear').onclick=()=>chooseYear(Number(el('yearText').textContent)-1);
+el('nextYear').onclick=()=>chooseYear(Number(el('yearText').textContent)+1);
+el('wholeYear').onclick=()=>{chooseYear(Number(el('yearText').textContent));el('end').value=el('yearText').textContent+'-12-31'};
+el('thisMonth').onclick=()=>{el('start').value=today().slice(0,7)+'-01';el('end').value=today();el('yearText').textContent=today().slice(0,4)};
+el('start').onchange=()=>{if(el('start').value)el('yearText').textContent=el('start').value.slice(0,4)};
+el('commitDates').onclick=()=>el('apply').click();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('picker').open){el('picker').open=false;el('label').focus()}});
+document.addEventListener('click',e=>{if(el('picker').open&&!el('picker').contains(e.target)&&e.target!==el('apply'))el('picker').open=false});
+function setRange(n){period=n;to=today();const date=new Date(to+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-n+1);from=n===365?to.slice(0,4)+'-01-01':date.toISOString().slice(0,10);el('start').value=from;el('end').value=to;render()}
+function row(parent,values){const tr=parent.insertRow();for(const v of values)tr.insertCell().textContent=v}
+const tehat=document.createElement('div');
+el('cards').before(tehat);
+</script>
+<script src="./tehat.js"></script>
+<script>
+const overview=document.createElement('div');
+tehat.before(overview);
+overview.innerHTML='<h2>Tizimlar</h2><div class="home-cards"></div><div class="home-plot" role="group" aria-label="Almashilgan hujjatlar"></div><small></small>';
+function renderOverview(){
+ const demo=!data.tehat&&!data.iut;
+ function documents(id,sample){
+  if(demo)return from<=today()&&today()<=to?sample:0;
+  if(!data[id])return null;
+  return Object.entries(data[id].Days||{}).reduce((n,[date,d])=>n+(date>=from&&date<=to?d.Documents:0),0);
+ }
+ const tehatCount=documents('tehat',10),iutCount=documents('iut',13600);
+ const values=[['TEHAT',tehatCount],['IUT',iutCount],['Jami',tehatCount==null||iutCount==null?null:tehatCount+iutCount]];
+ const max=Math.max(1,...values.map(([,n])=>n||0));
+ overview.querySelector('.home-cards').innerHTML=values.map(([name,n])=>'<article>'+name+'<b>'+format(n)+'</b><small>Hujjat almashilgan</small></article>').join('');
+ overview.querySelector('.home-plot').innerHTML=values.map(([name,n])=>'<div class="home-column"><div class="home-bar" style="height:'+((n||0)*100/max)+'%;min-height:'+(n>0?'2px':'0')+'"><b>'+format(n)+(n!=null?' ta':'')+'</b><small>'+name+'</small></div></div>').join('');
+ overview.lastElementChild.textContent=demo?'Maket namunasi · API ma’lumotlari kutilmoqda.':'';
+}
+function render(){
+ const s=data[system],days=Object.entries(s?.Days||{}).filter(([date])=>date>=from&&date<=to).map(([,d])=>d);
+ el('title').textContent=system.toUpperCase();document.querySelectorAll('[data-system]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.system===system));document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.period)===period));el('label').textContent=[from,to].map(x=>x.split('-').reverse().join('.')).join(' — ');
+ const isTehat=system==='tehat';tehat.hidden=!isTehat;document.body.classList.toggle('tehat-page',isTehat);
+ const isHome=system==='home';overview.hidden=!isHome;document.body.classList.toggle('home-page',isHome);el('home').setAttribute('aria-pressed',isHome);
+ for(const block of [el('cards'),document.querySelector('.summary'),document.querySelector('main > .lower')])block.style.display=system==='iut'?'':'none';
+ if(isHome){el('title').textContent='Bosh sahifa';renderOverview();return}
+ if(isTehat){renderTehat(Object.entries(s?.Days||{}).filter(([d])=>d>=from&&d<=to).sort(([a],[b])=>a.localeCompare(b)),Boolean(s));return}
+ const rings=[['Foydalanuvchilar',s?.Users],['Jami xat almashishlari',s?days.reduce((a,d)=>a+d.Documents,0):null],['Bugun',s?(s.Days[today()]?.Documents||0):null]];
+ el('cards').innerHTML=rings.map(([name,n],i)=>'<article><h2>'+name+'</h2><div class="ring"><b>'+format(n)+(i===2&&n!=null?' ta':'')+'</b>'+(i<2?'<small>jami</small>':'')+'</div></article>').join('');
+ const sums=channels.map(name=>{if(!s||days.some(d=>!d.Channels))return null;const v={Documents:0,International:0,Matched:0,Rejected:0};for(const d of days)for(const k of Object.keys(v))v[k]+=d.Channels[name]?.[k]||0;return v});
+ const max=Math.max(30,...sums.map(v=>Math.ceil((v?.Documents||0)/3)*3));el('summary').replaceChildren();el('comparison').replaceChildren();
+ channels.forEach((name,i)=>{const v=sums[i],n=v?.Documents,pct=n==null?0:Math.round(n*100/Math.max(1,sums.reduce((a,c)=>a+(c?.Documents||0),0)));const a=document.createElement('article');a.style.setProperty('--color',colors[i]);a.innerHTML='<h2>'+name+'</h2><div class="plot"><div class="ticks">'+[3,2,1,0].map(x=>'<span>'+format(max*x/3)+'</span>').join('')+'</div><div class="bar" style="height:'+((n||0)*100/max)+'%"><b>'+format(n)+'</b></div></div><div class="axis">'+(i?'EDO':'NITS')+'</div>';el('cards').append(a);row(el('summary'),[name,...[n,v?.International,v?n-v.International:null,v?.Matched,v?.Rejected].map(format)]);el('comparison').insertAdjacentHTML('beforeend','<div class="compare">'+name+'<div class="track"><div class="fill" style="--color:'+colors[i]+';width:'+pct+'%"></div><span>'+format(n)+' · '+(n==null?'—':pct+'%')+'</span></div></div>')});
+ const users=new Map(),available=s&&days.every(d=>d.Signatures);for(const d of days)for(const [name,v] of Object.entries(d.Signatures||{})){const counts=users.get(name)||[0,0];counts[0]+=v.Checked;counts[1]+=v.Cancelled;users.set(name,counts)}el('people').replaceChildren();let checked=0,cancelled=0;for(const [name,[a,b]] of users){row(el('people'),[name,format(a),format(b)]);checked+=a;cancelled+=b}if(!users.size)row(el('people'),['—','—','—']);el('checked').textContent=format(available?checked:null);el('cancelled').textContent=format(available?cancelled:null)
+}
+for(const [n,t] of [[1,'Bugun'],[7,'7 kun'],[30,'30 kun'],[90,'90 kun'],[365,'Bu yil']]){const b=document.createElement('button');b.textContent=t;b.dataset.period=n;b.onclick=()=>setRange(n);el('tools').insertBefore(b,el('picker'))}
+document.querySelectorAll('[data-system]').forEach(b=>b.onclick=()=>{system=b.dataset.system;render()});el('home').onclick=()=>{system='home';render()};el('apply').onclick=()=>{const a=el('start').value,b=el('end').value;if(!a||!b||a>b){alert('Sana oralig‘ini tekshiring');return}from=a;to=b;period=0;el('picker').open=false;render()};setRange(1);
+if(document.querySelector('meta[name="dashboard-events"]')){
+ const stream=new EventSource('/events');stream.onmessage=e=>{data=JSON.parse(e.data);el('state').textContent='● Jonli aloqa';render()};stream.onerror=()=>el('state').textContent='Aloqa tiklanmoqda…';
+}else{el('state').textContent='Maket rejimi · Live Server'}
+</script></html>
